@@ -42,6 +42,19 @@ v3 改动 (2026-11-13, 只加一个入口源, 节点逻辑不动):
       单次快照 99 节点/10 国: US 1, IT 1, JP 44, KR 33, 无 PL/DE/FR/GB/NL/ES/HK/SG
       7 天池 4952 节点: US 138, PL 2, DE 4, FR 8, GB 16, NL 5, ES 3, IT 2, HK 3, SG 1
       所以 PL/欧洲想出节点, 必须拉 pool, 单次快照基本是 0
+
+v4 改动 (2026-12-12, 自有累积池 + 一个镜像源):
+  - 新增 CSV 源 rainsstory/vpngate-mirror (官方 API 的镜像, 格式同官方).
+  - 新增自有累积池 pool_history.json (仓库根目录, workflow 每轮提交回仓库):
+    本脚本实测通过的节点记下来, 保留 3 天 (POOL_HISTORY_DAYS), 下一轮
+    作为候选一起复测, 只有当轮测通的才发布, 池子里的死 IP 进不了订阅.
+    连续测不过 3 次 (POOL_MAX_FAILS) 或超过 3 天没测通过的自动删;
+    Worker 本身异常 (worker_error) 不计失败次数, 不冤枉节点.
+    GeorgeXie 池子是 7 天且不分死活; 自有池只留自己验活过的, 3 天够用,
+    太久候选太多检测变慢. 设 POOL_HISTORY=0 可关.
+  - 新增每国候选上限 MAX_CANDIDATES_PER_COUNTRY (默认 0=不限):
+    全国家模式 (含 JP/KR) 时池子候选有几千个, 设上限护住检测量;
+    历史池节点排在候选最前面, 截断时优先保留验活过的.
 """
 
 import base64
@@ -89,6 +102,7 @@ VPNGATE_CSV_SOURCES = _env_list("VPNGATE_CSV_SOURCES", [
     "https://www.vpngate.net/api/iphone/",
     "https://cdn.jsdelivr.net/gh/GeorgeXie2333/vpngate-list-mirror@latest/data/vpngate.csv",
     "https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/main/data/vpngate.csv",
+    "https://raw.githubusercontent.com/rainsstory/vpngate-mirror/main/api/iphone/index.html",
 ])
 
 # JSON 源: 格式各不相同, 走 parse_mirror_json / parse_georgexie_json 做适配
@@ -204,6 +218,15 @@ TRANSIT_MAX_PER_COUNTRY = int(os.environ.get("TRANSIT_MAX_PER_COUNTRY", "300"))
 _REPO_OWNER = os.environ.get("GITHUB_REPOSITORY", "djbadboy-56959566-qq-com/gate").split("/")[0]
 NODES_URL = os.environ.get("NODES_URL", f"https://{_REPO_OWNER}.github.io/gate/nodes.txt")
 
+# --- v4 新增: 自有累积池 (只留自己实测通过的节点, 默认保留 3 天) ---
+POOL_HISTORY_ENABLED = os.environ.get("POOL_HISTORY", "1") not in ("0", "false", "no", "")
+POOL_HISTORY_FILE = os.environ.get(
+    "POOL_HISTORY_FILE", os.path.join(REPO_DIR, "pool_history.json"))
+POOL_HISTORY_DAYS = float(os.environ.get("POOL_HISTORY_DAYS", "3"))
+POOL_MAX_FAILS = int(os.environ.get("POOL_MAX_FAILS", "3"))
+# 每国候选上限 (0=不限); 全国家模式含 JP/KR 时用来护住检测量
+MAX_CANDIDATES_PER_COUNTRY = int(os.environ.get("MAX_CANDIDATES_PER_COUNTRY", "0"))
+
 # ---------------------------------------------------------------------------
 # 日志
 # ---------------------------------------------------------------------------
@@ -282,17 +305,21 @@ def fetch_georgexie_locked(session):
         log("GEORGEXIE", f"读 latest.json 失败: {exc}")
         return [], ""
 
-def fetch_vpngate():
+def fetch_vpngate(extra_rows=None):
     """多源合并抓取 (v2): CSV 源 + JSON 源 + GeorgeXie 锁定快照, 全部去重后返回.
 
     旧行为是官方 API 成功就直接返回、失败才试镜像; 新行为默认合并所有成功源,
     因为单次快照里 US 只有 1 个、PL/DE/FR/GB 经常是 0, 只有加上 7 天 pool
     才能在目标国家拿到数. 想恢复旧行为: VPNGATE_MERGE=0.
-    返回 (rows, source_label), rows 已按 TARGET_COUNTRIES 过滤 (为空则不过滤).
+    extra_rows (v4 自有池候选) 排在最前面合并, 去重和每国截断时优先保留
+    自己验活过的节点. 返回 (rows, source_label), rows 已按 TARGET_COUNTRIES
+    过滤 (为空则不过滤).
     """
     session = requests.Session()
-    all_rows = []
+    all_rows = list(extra_rows or [])
     used = []
+    if all_rows:
+        used.append("pool-history")
 
     # 1) GeorgeXie 锁定快照 (有 SHA 校验, 最可信的镜像快照)
     if GEORGEXIE_USE_LOCKED:
@@ -668,6 +695,128 @@ def dedupe(nodes):
         out.append(n)
     return out
 
+def cap_candidates_per_country(nodes, cap):
+    """每国候选截断 (cap<=0 不截). 保持原顺序, 历史池节点在前面优先保留."""
+    if cap <= 0:
+        return nodes
+    per_country = {}
+    out = []
+    dropped = 0
+    for n in nodes:
+        cc = (n.get("country_code") or "?").upper()
+        if per_country.get(cc, 0) >= cap:
+            dropped += 1
+            continue
+        per_country[cc] = per_country.get(cc, 0) + 1
+        out.append(n)
+    if dropped:
+        log("VPN GATE", f"每国候选上限 {cap}: 截掉 {dropped} 个, 剩 {len(out)} 个")
+    return out
+
+# ---------------------------------------------------------------------------
+# 自有累积池 (v4): 只留自己实测通过的节点, 默认保留 3 天
+# ---------------------------------------------------------------------------
+def load_pool_history():
+    """读 pool_history.json; 文件不存在/损坏都返回 [] (首轮运行就是空池)."""
+    if not POOL_HISTORY_ENABLED:
+        return []
+    try:
+        with open(POOL_HISTORY_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        entries = data.get("nodes") if isinstance(data, dict) else data
+        if not isinstance(entries, list):
+            return []
+        return [e for e in entries if isinstance(e, dict) and e.get("host") and e.get("ip")]
+    except FileNotFoundError:
+        return []
+    except Exception as exc:
+        log("POOL", f"读自有池失败 ({POOL_HISTORY_FILE}): {exc}, 本轮按空池处理")
+        return []
+
+def _pool_entry_fresh(entry, now):
+    """条目是否还在保留期内: 3 天内测通过过, 且连续失败没到上限."""
+    if int(entry.get("fail_count") or 0) >= POOL_MAX_FAILS:
+        return False
+    try:
+        last_ok = datetime.fromisoformat(str(entry.get("last_ok_at")).replace("Z", "+00:00"))
+    except Exception:
+        return False
+    if last_ok.tzinfo is None:
+        last_ok = last_ok.replace(tzinfo=timezone.utc)
+    return (now - last_ok).total_seconds() <= POOL_HISTORY_DAYS * 86400
+
+def pool_history_rows(history):
+    """把池子条目转成与数据源相同的 rows 格式, 供合并去重 + 国家过滤.
+
+    只带还在保留期内的; 端口已知, 直接合成最小 TCP 配置 (同 GeorgeXie 池节点).
+    """
+    now = datetime.now(timezone.utc)
+    rows = []
+    for e in history:
+        if not _pool_entry_fresh(e, now):
+            continue
+        try:
+            port = int(e.get("port"))
+        except (TypeError, ValueError):
+            continue
+        if not (1 <= port <= 65535):
+            continue
+        host = str(e["host"])
+        if host.endswith(".opengw.net"):
+            host = host[: -len(".opengw.net")]
+        rows.append({
+            "host": host,
+            "ip": str(e["ip"]),
+            "country_long": str(e.get("country") or ""),
+            "country_short": str(e.get("country_code") or ""),
+            "config_b64": _synth_tcp_config(str(e["ip"]), port),
+        })
+    if rows:
+        log("POOL", f"自有池候选: {len(rows)} 个 (保留 {POOL_HISTORY_DAYS:g} 天内测通过的)")
+    return rows
+
+def update_pool_history(history, results):
+    """用本轮检测结果更新池子并写回文件.
+
+    测通的 upsert (last_ok=现在, fail_count 清零); 池子里这轮测不过的
+    fail_count+1 (Worker 本身异常不计); 超期/失败到上限的删掉.
+    返回更新后的条目数. 写文件失败只警告, 不让整轮运行失败.
+    """
+    if not POOL_HISTORY_ENABLED:
+        return 0
+    now = datetime.now(timezone.utc)
+    by_key = {}
+    for e in history:
+        try:
+            by_key[(str(e["host"]).lower(), int(e["port"]))] = dict(e)
+        except (TypeError, ValueError, KeyError):
+            continue
+    for r in results:
+        key = (str(r["host"]).lower(), int(r["port"]))
+        if r.get("success"):
+            by_key[key] = {
+                "host": r["host"],
+                "ip": r["ip"],
+                "port": int(r["port"]),
+                "country": r.get("country") or "",
+                "country_code": r.get("country_code") or "",
+                "last_ok_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "fail_count": 0,
+            }
+        elif key in by_key and not r.get("worker_error"):
+            by_key[key]["fail_count"] = int(by_key[key].get("fail_count") or 0) + 1
+    kept = [e for e in by_key.values() if _pool_entry_fresh(e, now)]
+    kept.sort(key=lambda e: (str(e.get("country_code") or ""), str(e["host"])))
+    try:
+        with open(POOL_HISTORY_FILE, "w", encoding="utf-8") as f:
+            json.dump({"updated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                       "retention_days": POOL_HISTORY_DAYS,
+                       "nodes": kept}, f, ensure_ascii=False, indent=1)
+        log("POOL", f"自有池更新: 保留 {len(kept)} 个 (原 {len(history)} 个)")
+    except Exception as exc:
+        log("POOL", f"写自有池失败 ({POOL_HISTORY_FILE}): {exc}")
+    return len(kept)
+
 # ---------------------------------------------------------------------------
 # 检测 Worker
 # ---------------------------------------------------------------------------
@@ -830,7 +979,8 @@ def write_outputs(data, edge_hosts):
 # ---------------------------------------------------------------------------
 def main():
     session = requests.Session()
-    rows, source = fetch_vpngate()
+    history = load_pool_history()
+    rows, source = fetch_vpngate(pool_history_rows(history))
     raw_count = len(rows)
     if raw_count == 0:
         die("VPN Gate 返回 0 个原始节点 (数据源异常, 不允许生成空结果)")
@@ -840,6 +990,7 @@ def main():
     if sstp_count == 0:
         die(f"从 {raw_count} 个原始节点中没有解析出任何 SSTP(TCP) 节点 — 数据格式可能已变化, 需要人工适配")
     uniq = dedupe(sstp_nodes)
+    uniq = cap_candidates_per_country(uniq, MAX_CANDIDATES_PER_COUNTRY)
 
     if MAX_CHECK_NODES > 0:
         uniq = uniq[:MAX_CHECK_NODES]
@@ -863,6 +1014,9 @@ def main():
 
     if uniq and not success and len(worker_errors) == len(uniq):
         die("Worker 全部请求异常, 检测服务不可用 — 本次运行判定失败 (不生成空结果)")
+
+    # 自有池更新 (Worker 全异常已在上面 die, 不会把池子误杀)
+    update_pool_history(history, results)
 
     data = build_outputs(results, raw_count, sstp_count, source)
     log("RESULT", f"可用节点: {len(success)}")
