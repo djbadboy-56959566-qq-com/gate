@@ -1,7 +1,16 @@
 {
- "updated_at": "2026-12-16T02:08:17Z",
+ "updated_at": "2026-12-16T15:14:16Z",
  "retention_days": 3.0,
  "nodes": [
+  {
+   "host": "vpn284634898.opengw.net",
+   "ip": "37.11.136.97",
+   "port": 1383,
+   "country": "Spain",
+   "country_code": "ES",
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
+  },
   {
    "host": "vpn458803622.opengw.net",
    "ip": "79.117.15.253",
@@ -9,7 +18,7 @@
    "country": "Spain",
    "country_code": "ES",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "snmarron.opengw.net",
@@ -17,7 +26,16 @@
    "port": 992,
    "country": "France",
    "country_code": "FR",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
+  },
+  {
+   "host": "vpn276074191.opengw.net",
+   "ip": "82.67.7.224",
+   "port": 1816,
+   "country": "France",
+   "country_code": "FR",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -27,7 +45,16 @@
    "country": "France",
    "country_code": "FR",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
+  },
+  {
+   "host": "vpn982881326.opengw.net",
+   "ip": "86.248.109.221",
+   "port": 1543,
+   "country": "France",
+   "country_code": "FR",
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
   },
   {
    "host": "vpn175717635.opengw.net",
@@ -35,8 +62,8 @@
    "port": 1287,
    "country": "United Kingdom",
    "country_code": "GB",
-   "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
   },
   {
    "host": "vpn182198697.opengw.net",
@@ -44,7 +71,16 @@
    "port": 1414,
    "country": "United Kingdom",
    "country_code": "GB",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
+  },
+  {
+   "host": "vpn777297866.opengw.net",
+   "ip": "86.31.10.118",
+   "port": 1958,
+   "country": "United Kingdom",
+   "country_code": "GB",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -53,7 +89,7 @@
    "port": 1852,
    "country": "Hong Kong",
    "country_code": "HK",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -62,7 +98,7 @@
    "port": 1723,
    "country": "Italy",
    "country_code": "IT",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -72,7 +108,7 @@
    "country": "Netherlands",
    "country_code": "NL",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn198087287.opengw.net",
@@ -81,7 +117,7 @@
    "country": "Netherlands",
    "country_code": "NL",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn234493668.opengw.net",
@@ -89,7 +125,7 @@
    "port": 1574,
    "country": "Netherlands",
    "country_code": "NL",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -98,7 +134,7 @@
    "port": 1956,
    "country": "Netherlands",
    "country_code": "NL",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -107,7 +143,16 @@
    "port": 1513,
    "country": "Netherlands",
    "country_code": "NL",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
+  },
+  {
+   "host": "vpn231747636.opengw.net",
+   "ip": "79.191.158.144",
+   "port": 1786,
+   "country": "Poland",
+   "country_code": "PL",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -117,7 +162,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn119076176.opengw.net",
@@ -125,8 +170,8 @@
    "port": 1515,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
   },
   {
    "host": "vpn130978328.opengw.net",
@@ -135,7 +180,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn147763388.opengw.net",
@@ -144,7 +189,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn157603973.opengw.net",
@@ -152,8 +197,8 @@
    "port": 1673,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-14T06:16:34Z",
-   "fail_count": 2
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
   },
   {
    "host": "vpn163437831.opengw.net",
@@ -162,7 +207,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn164693092.opengw.net",
@@ -170,7 +215,25 @@
    "port": 1363,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
+  },
+  {
+   "host": "vpn169891414.opengw.net",
+   "ip": "38.44.163.243",
+   "port": 1729,
+   "country": "United States",
+   "country_code": "US",
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
+  },
+  {
+   "host": "vpn170283660.opengw.net",
+   "ip": "204.13.60.110",
+   "port": 1939,
+   "country": "United States",
+   "country_code": "US",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -180,7 +243,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn198761800.opengw.net",
@@ -189,16 +252,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
-  },
-  {
-   "host": "vpn199996561.opengw.net",
-   "ip": "192.184.239.25",
-   "port": 1417,
-   "country": "United States",
-   "country_code": "US",
-   "last_ok_at": "2026-12-14T06:16:34Z",
-   "fail_count": 2
+   "fail_count": 1
   },
   {
    "host": "vpn216791788.opengw.net",
@@ -207,7 +261,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn229586533.opengw.net",
@@ -216,7 +270,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn233811438.opengw.net",
@@ -225,7 +279,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn252968141.opengw.net",
@@ -234,7 +288,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn254501863.opengw.net",
@@ -242,26 +296,8 @@
    "port": 1349,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
-  },
-  {
-   "host": "vpn279754825.opengw.net",
-   "ip": "68.190.244.28",
-   "port": 1356,
-   "country": "United States",
-   "country_code": "US",
-   "last_ok_at": "2026-12-14T06:16:34Z",
-   "fail_count": 2
-  },
-  {
-   "host": "vpn289420889.opengw.net",
-   "ip": "66.235.168.200",
-   "port": 1990,
-   "country": "United States",
-   "country_code": "US",
-   "last_ok_at": "2026-12-14T06:16:34Z",
-   "fail_count": 2
   },
   {
    "host": "vpn293913446.opengw.net",
@@ -270,7 +306,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn300799378.opengw.net",
@@ -279,7 +315,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn307092783.opengw.net",
@@ -287,17 +323,17 @@
    "port": 1316,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
-   "host": "vpn311053857.opengw.net",
-   "ip": "216.67.40.108",
-   "port": 1502,
+   "host": "vpn309240574.opengw.net",
+   "ip": "64.239.110.242",
+   "port": 1485,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-14T06:16:34Z",
-   "fail_count": 2
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
   },
   {
    "host": "vpn311746592.opengw.net",
@@ -305,8 +341,8 @@
    "port": 1288,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
   },
   {
    "host": "vpn313315627.opengw.net",
@@ -315,7 +351,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn328864453.opengw.net",
@@ -323,8 +359,8 @@
    "port": 1507,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
   },
   {
    "host": "vpn336664016.opengw.net",
@@ -332,7 +368,7 @@
    "port": 1597,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -342,7 +378,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn363220961.opengw.net",
@@ -351,7 +387,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn387899464.opengw.net",
@@ -360,7 +396,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn395062778.opengw.net",
@@ -369,7 +405,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn398413002.opengw.net",
@@ -378,7 +414,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn402891313.opengw.net",
@@ -386,7 +422,7 @@
    "port": 1560,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -395,7 +431,7 @@
    "port": 1402,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -405,7 +441,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn420445663.opengw.net",
@@ -413,7 +449,16 @@
    "port": 1570,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
+  },
+  {
+   "host": "vpn426678604.opengw.net",
+   "ip": "104.28.245.234",
+   "port": 1495,
+   "country": "United States",
+   "country_code": "US",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -423,7 +468,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn433956165.opengw.net",
@@ -432,7 +477,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn442907539.opengw.net",
@@ -441,7 +486,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn445617380.opengw.net",
@@ -450,7 +495,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn451994700.opengw.net",
@@ -459,16 +504,16 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
-   "host": "vpn454268646.opengw.net",
-   "ip": "104.28.198.245",
-   "port": 1859,
+   "host": "vpn463069125.opengw.net",
+   "ip": "69.178.55.98",
+   "port": 1957,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-14T06:16:34Z",
-   "fail_count": 2
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
   },
   {
    "host": "vpn471435096.opengw.net",
@@ -476,7 +521,7 @@
    "port": 1423,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -485,7 +530,7 @@
    "port": 1865,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -495,7 +540,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn503120135.opengw.net",
@@ -503,17 +548,8 @@
    "port": 1424,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
-  },
-  {
-   "host": "vpn508871037.opengw.net",
-   "ip": "24.96.94.82",
-   "port": 1603,
-   "country": "United States",
-   "country_code": "US",
-   "last_ok_at": "2026-12-14T06:16:34Z",
-   "fail_count": 2
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
   },
   {
    "host": "vpn514077236.opengw.net",
@@ -521,7 +557,7 @@
    "port": 1887,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -531,7 +567,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn520207523.opengw.net",
@@ -540,7 +576,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn524758883.opengw.net",
@@ -548,7 +584,7 @@
    "port": 1900,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -558,6 +594,15 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
+   "fail_count": 1
+  },
+  {
+   "host": "vpn551628501.opengw.net",
+   "ip": "76.167.43.6",
+   "port": 1318,
+   "country": "United States",
+   "country_code": "US",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -567,7 +612,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn567739921.opengw.net",
@@ -576,7 +621,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn584855640.opengw.net",
@@ -585,7 +630,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn606410142.opengw.net",
@@ -594,7 +639,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn607946698.opengw.net",
@@ -603,7 +648,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn611397911.opengw.net",
@@ -612,7 +657,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn615343043.opengw.net",
@@ -621,7 +666,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn615869912.opengw.net",
@@ -629,7 +674,7 @@
    "port": 1853,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -639,7 +684,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn632181102.opengw.net",
@@ -648,16 +693,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
-  },
-  {
-   "host": "vpn646794651.opengw.net",
-   "ip": "73.85.171.6",
-   "port": 1295,
-   "country": "United States",
-   "country_code": "US",
-   "last_ok_at": "2026-12-14T06:16:34Z",
-   "fail_count": 2
+   "fail_count": 1
   },
   {
    "host": "vpn650462492.opengw.net",
@@ -666,7 +702,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn652183324.opengw.net",
@@ -674,17 +710,8 @@
    "port": 1407,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
-  },
-  {
-   "host": "vpn653088547.opengw.net",
-   "ip": "172.114.94.115",
-   "port": 1373,
-   "country": "United States",
-   "country_code": "US",
-   "last_ok_at": "2026-12-14T06:16:34Z",
-   "fail_count": 2
   },
   {
    "host": "vpn658422604.opengw.net",
@@ -692,7 +719,16 @@
    "port": 1647,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
+  },
+  {
+   "host": "vpn669281785.opengw.net",
+   "ip": "15.152.150.250",
+   "port": 1973,
+   "country": "United States",
+   "country_code": "US",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -702,7 +738,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn678186039.opengw.net",
@@ -710,8 +746,8 @@
    "port": 1563,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
   },
   {
    "host": "vpn678945482.opengw.net",
@@ -720,7 +756,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn686644510.opengw.net",
@@ -729,7 +765,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn687236425.opengw.net",
@@ -737,7 +773,7 @@
    "port": 1976,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -746,8 +782,8 @@
    "port": 1818,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
   },
   {
    "host": "vpn703635536.opengw.net",
@@ -756,16 +792,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
-  },
-  {
-   "host": "vpn712853543.opengw.net",
-   "ip": "47.185.44.12",
-   "port": 1640,
-   "country": "United States",
-   "country_code": "US",
-   "last_ok_at": "2026-12-14T06:16:34Z",
-   "fail_count": 2
+   "fail_count": 1
   },
   {
    "host": "vpn729038920.opengw.net",
@@ -773,8 +800,8 @@
    "port": 1538,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
   },
   {
    "host": "vpn745565221.opengw.net",
@@ -783,7 +810,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn745680271.opengw.net",
@@ -792,7 +819,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn750532477.opengw.net",
@@ -801,6 +828,15 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
+   "fail_count": 1
+  },
+  {
+   "host": "vpn771929061.opengw.net",
+   "ip": "104.28.230.248",
+   "port": 1394,
+   "country": "United States",
+   "country_code": "US",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -810,7 +846,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn783210444.opengw.net",
@@ -819,7 +855,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn783399234.opengw.net",
@@ -828,7 +864,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn785793258.opengw.net",
@@ -837,7 +873,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn789087385.opengw.net",
@@ -846,7 +882,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn798627108.opengw.net",
@@ -855,7 +891,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn799794865.opengw.net",
@@ -864,7 +900,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn807752057.opengw.net",
@@ -873,7 +909,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn810885209.opengw.net",
@@ -881,8 +917,8 @@
    "port": 1564,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
   },
   {
    "host": "vpn832084507.opengw.net",
@@ -891,7 +927,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn856971162.opengw.net",
@@ -899,17 +935,8 @@
    "port": 1237,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
-  },
-  {
-   "host": "vpn861257619.opengw.net",
-   "ip": "66.232.223.241",
-   "port": 1717,
-   "country": "United States",
-   "country_code": "US",
-   "last_ok_at": "2026-12-14T06:16:34Z",
-   "fail_count": 2
   },
   {
    "host": "vpn863806502.opengw.net",
@@ -918,7 +945,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn868248289.opengw.net",
@@ -927,7 +954,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn869601099.opengw.net",
@@ -936,7 +963,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-15T04:49:12Z",
-   "fail_count": 1
+   "fail_count": 2
   },
   {
    "host": "vpn885542106.opengw.net",
@@ -944,7 +971,16 @@
    "port": 1974,
    "country": "United States",
    "country_code": "US",
-   "last_ok_at": "2026-12-16T02:08:17Z",
+   "last_ok_at": "2026-12-16T15:14:16Z",
+   "fail_count": 0
+  },
+  {
+   "host": "vpn922796074.opengw.net",
+   "ip": "70.162.150.105",
+   "port": 1985,
+   "country": "United States",
+   "country_code": "US",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -954,6 +990,15 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
+   "fail_count": 1
+  },
+  {
+   "host": "vpn925737842.opengw.net",
+   "ip": "47.186.122.214",
+   "port": 1779,
+   "country": "United States",
+   "country_code": "US",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -963,7 +1008,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   },
   {
    "host": "vpn938138407.opengw.net",
@@ -972,6 +1017,15 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
+   "fail_count": 1
+  },
+  {
+   "host": "vpn952692674.opengw.net",
+   "ip": "47.194.69.234",
+   "port": 1866,
+   "country": "United States",
+   "country_code": "US",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -981,6 +1035,15 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
+   "fail_count": 1
+  },
+  {
+   "host": "vpn962691603.opengw.net",
+   "ip": "104.28.254.57",
+   "port": 1764,
+   "country": "United States",
+   "country_code": "US",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -990,6 +1053,15 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
+   "fail_count": 1
+  },
+  {
+   "host": "vpn988046136.opengw.net",
+   "ip": "156.47.87.249",
+   "port": 1575,
+   "country": "United States",
+   "country_code": "US",
+   "last_ok_at": "2026-12-16T15:14:16Z",
    "fail_count": 0
   },
   {
@@ -999,7 +1071,7 @@
    "country": "United States",
    "country_code": "US",
    "last_ok_at": "2026-12-16T02:08:17Z",
-   "fail_count": 0
+   "fail_count": 1
   }
  ]
 }
